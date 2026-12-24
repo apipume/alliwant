@@ -27,6 +27,14 @@ button,input,select{border-radius:6px;border-color:var(--ln)}button.on{backgroun
 .tools{opacity:0;transition:opacity .2s}.card:hover .tools,.card:focus-within .tools{opacity:1}.tools button{background:#fffd;color:#23221f;border:1px solid #0002}
 @media(hover:none){.tools{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){
+main{padding:16px 12px}.hero{padding:12px 0}
+#st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{min-width:0;font-size:11px}.stat b{font-size:16px}
+.row input,.row select{font-size:16px;min-width:0;flex:1 1 40%}.row input{flex-basis:100%}
+#g{grid-template-columns:1fr 1fr;gap:10px}.in{padding:10px}.in b{font-size:13px;line-height:1.4}.in .mu{font-size:11px}.pr{font-size:15px}
+.pic{height:auto;flex-direction:column;padding:8px 4px}.pic img{align-self:center;height:100px}.pic>span{height:100px;line-height:100px}
+.tools{position:static;flex-wrap:wrap;justify-content:center;margin-top:6px}.tools button{font-size:10px;padding:3px 7px}
+}
 </style></head><body><main>
 <header class="hero"><h1>All I Want for Me</h1><div class="bar"><i id="pb"></i></div><p id="pt"></p></header><div class="row" id="st"></div>
 <div class="row"><input id="q" placeholder="ค้นหาชื่อสินค้า" aria-label="ค้นหา"><select id="c" aria-label="หมวดหมู่"></select><select id="s" aria-label="สถานะ"><option value="">ทุกสถานะ</option><option value="0">ยังไม่ได้ซื้อ</option><option value="1">ซื้อแล้ว</option></select><select id="r" aria-label="เรียง"><option value="">ลำดับตามชีต</option><option value="s">สำคัญที่สุดก่อน</option><option value="a">ราคาน้อยไปมาก</option><option value="z">ราคามากไปน้อย</option></select></div>
