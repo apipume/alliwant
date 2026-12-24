@@ -24,6 +24,14 @@ button,input,select{border-radius:6px;border-color:var(--ln)}button.on{backgroun
 @keyframes fade{from{opacity:0}}.card:hover{border-color:var(--ac)}
 .pic{background:#fff!important;padding:10px 0;border-bottom:1px solid var(--ln)}.pic span{color:#75726b}
 .in{padding:14px}.pr{font-size:17px;color:var(--tx)}a{color:var(--ac)}
+/* สถานะการซื้อ: สีและข้อความชัดเจนแม้ไม่ได้เรียงรายการ */
+.card[data-bought="true"]{border-left:4px solid #23824b}
+.card[data-bought="false"]{border-left:4px solid #c56a16}
+.status{display:inline-flex;align-items:center;align-self:flex-start;width:fit-content;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.01em}
+.status.bought{color:#176437;background:#e4f4e9;border:1px solid #9dd5ad}
+.status.wanted{color:#87420b;background:#fff0dc;border:1px solid #edc28e}
+:root[data-theme=dark] .status.bought{color:#a9efbd;background:#183b27;border-color:#34784b}
+:root[data-theme=dark] .status.wanted{color:#ffd29c;background:#432b16;border-color:#805321}
 .tools{opacity:0;transition:opacity .2s}.card:hover .tools,.card:focus-within .tools{opacity:1}.tools button{background:#fffd;color:#23221f;border:1px solid #0002}
 @media(hover:none){.tools{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -56,7 +64,7 @@ const A=D.filter(x=>x.o==o),sum=a=>a.reduce((t,x)=>t+(x.p||0),0),y=A.filter(x=>x
 $('st').innerHTML=[['ซื้อแล้ว',y],['ยังไม่ได้ซื้อ',w],['รวมทั้งหมด',A]].map(([t,a])=>`<div class="stat">${t} ${a.length} รายการ<b>${B(sum(a))}</b></div>`).join('');
 let L=A.filter(x=>x.n.toLowerCase().includes($('q').value.toLowerCase())&&(!$('c').value||x.c==$('c').value)&&(!$('s').value||+x.b==$('s').value));
 const r=$('r').value;if(r)L.sort((a,b)=>r=='s'?b.s-a.s:r=='a'?(a.p??1e9)-(b.p??1e9):(b.p??-1)-(a.p??-1));
-$('g').innerHTML=L.map(x=>{const i=D.indexOf(x);return `<div class="card"><div class="pic" data-i="${i}">${pic(x)}</div><div class="in"><b>${esc(x.n)}</b><span class="mu">${esc(x.c)} · ${x.b?'ซื้อแล้ว':'ยังไม่ได้ซื้อ'}${x.s?' · '+'★'.repeat(x.s):''}</span><span class="mu">${esc(x.d)}</span><span class="pr">${x.p==null?'ยังไม่ระบุราคา':B(x.p)}</span>${x.l?`<a href="${esc(x.l)}" target="_blank" rel="noopener">ไปที่ร้านค้า ↗</a>`:''}</div></div>`}).join('')||'<p>ไม่พบรายการ</p>'}
+$('g').innerHTML=L.map(x=>{const i=D.indexOf(x);return `<div class="card" data-bought="${x.b}"><div class="pic" data-i="${i}">${pic(x)}</div><div class="in"><b>${esc(x.n)}</b><span class="mu">${esc(x.c)}</span><span class="status ${x.b?'bought':'wanted'}" aria-label="สถานะ: ${x.b?'ซื้อแล้ว':'ยังไม่ได้ซื้อ'}">${x.b?'✓ ซื้อแล้ว':'◷ ยังไม่ได้ซื้อ'}</span>${x.s?`<span class="mu" aria-label="ความสำคัญ ${x.s} ดาว">${'★'.repeat(x.s)}</span>`:''}<span class="mu">${esc(x.d)}</span><span class="pr">${x.p==null?'ยังไม่ระบุราคา':B(x.p)}</span>${x.l?`<a href="${esc(x.l)}" target="_blank" rel="noopener">ไปที่ร้านค้า ↗</a>`:''}</div></div>`}).join('')||'<p>ไม่พบรายการ</p>'}
 function cats(){$('c').innerHTML='<option value="">ทุกหมวดหมู่</option>'+[...new Set(D.filter(x=>x.o==o).map(x=>x.c))].map(c=>`<option>${esc(c)}</option>`).join('')}
 ['q','c','s','r'].forEach(i=>$(i).oninput=draw);
 $('g').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const b=e.target.closest('.pic');cur=D[b.dataset.i];const k=key(cur);
