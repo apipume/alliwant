@@ -509,7 +509,7 @@
       }
       function pic(x) {
         const k = key(x),
-          m = k in I ? I[k] : x.img || W[k];
+          m = x.img || I[k] || W[k];
         return (
           (m
             ? `<img src="${esc(m)}" alt="" referrerpolicy="no-referrer">`
@@ -520,35 +520,47 @@
       async function find() {
         if (busy) return;
         busy = true;
-        for (let x; (x = D.find((v) => !(key(v) in W) && !(key(v) in I))); ) {
-          const k = key(x);
-          try {
+        try {
+          for (const x of D) {
+            const k = key(x);
+            if (x.img || I[k] || k in W) continue;
             const q = x.n
               .replace(/\(.*?\)/g, "")
-              .replace(/\bDX\b/, "")
+              .replace(/DX/, "")
               .trim();
-            const r = await fetch(
-              "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=400&pilicense=any&" +
-                (TITLE[x.n]
-                  ? "redirects=1&titles=" + encodeURIComponent(TITLE[x.n])
-                  : "generator=search&gsrlimit=1&gsrsearch=" +
-                    encodeURIComponent(
-                      q + (x.c.includes("เกม") ? " video game" : ""),
-                    )),
+            const params = new URLSearchParams({
+              action: "query",
+              format: "json",
+              origin: "*",
+              prop: "pageimages",
+              piprop: "thumbnail",
+              pithumbsize: "400",
+              pilicense: "any",
+              generator: "search",
+              gsrsearch: q + (x.c.includes("เกม") ? " video game" : ""),
+              gsrlimit: "1",
+            });
+            const response = await fetch(
+              "https://en.wikipedia.org/w/api.php?" + params.toString(),
             );
-            if (!r.ok) break;
-            const j = await r.json();
+            if (!response.ok) {
+              console.warn("Image lookup failed:", response.status, x.n);
+              break;
+            }
+            const result = await response.json();
             W[k] =
-              Object.values(j.query?.pages || {})[0]?.thumbnail?.source || "";
+              Object.values(result.query?.pages || {})[0]?.thumbnail?.source ||
+              "";
             save();
-            const i = D.indexOf(x),
-              el = document.querySelector(`.pic[data-i="${i}"]`);
+            const i = D.indexOf(x);
+            const el = document.querySelector(`.pic[data-i="${i}"]`);
             if (el) el.innerHTML = pic(x);
-          } catch (e) {
-            break;
           }
+        } catch (error) {
+          console.warn("Automatic image lookup failed:", error);
+        } finally {
+          busy = false;
         }
-        busy = false;
       }
       function draw() {
         const A = D.filter((x) => x.o == o),
