@@ -326,6 +326,16 @@
         line-height: 1.35;
         letter-spacing: 1px;
       }
+      .site-footer {
+        max-width: 1120px;
+        margin: 24px auto 0;
+        padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0));
+        border-top: 1px solid var(--ln);
+        color: var(--mu);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-align: center;
+      }
       .item-desc {
         display: -webkit-box;
         -webkit-box-orient: vertical;
@@ -374,6 +384,11 @@
         }
         .hero {
           padding: 12px 0;
+        }
+        .site-footer {
+          margin-top: 18px;
+          padding-right: 12px;
+          padding-left: 12px;
         }
         #st {
           display: grid;
@@ -464,13 +479,10 @@
         </select>
       </div>
       <div id="g"></div>
-      <p class="mu" id="src">กำลังโหลดข้อมูลจาก Google Sheet…</p>
-      <p class="mu">
-        รูปอัตโนมัติมาจาก Libretro และ Wikipedia ·
-        รูปที่เปลี่ยนเองเก็บไว้ในเบราว์เซอร์นี้
-      </p>
+      <p class="mu" id="src"></p>
       <input type="file" id="f" accept="image/*" hidden />
     </main>
+    <footer class="site-footer">© 2026 NJ NAMJIT. All rights reserved.</footer>
     <script>
       let D = [],
         $ = (i) => document.getElementById(i);
@@ -671,7 +683,7 @@
           cats();
           draw();
           find();
-          $("src").textContent = "✅ ข้อมูลล่าสุดจาก Google Sheet";
+          $("src").textContent = "";
         } catch (e) {
           fail();
         }
